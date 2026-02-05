@@ -36,8 +36,8 @@ It was developed as part of a technical assessment.
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone <REPO_URL>
-cd <PROJECT_FOLDER>
+git clone https://github.com/apo-komp/mini-crm.git
+cd mini-crm
 ```
 
 ---
