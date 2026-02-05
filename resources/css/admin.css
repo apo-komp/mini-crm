@@ -1,0 +1,101 @@
+/* resources/css/admin.css */
+
+/* AdminLTE v4 (Bootstrap 5) — */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import "admin-lte/dist/css/adminlte.min.css";
+
+/* Premium, clean touches */
+.sidebar-brand .brand-text { letter-spacing: .2px; }
+.nav.sidebar-menu .nav-link.active { font-weight: 700; }
+.app-content-header h3 { font-weight: 800; }
+
+/* Header fixes (hamburger not clipped + mobile spacing) */
+.app-header .navbar { min-height: 56px; }
+.app-header .navbar-nav .nav-link { padding: .5rem .6rem; }
+.app-header .navbar-brand { line-height: 1.2; }
+.app-header .navbar-nav.me-2 { flex: 0 0 auto; }
+
+/* Prevent horizontal scroll issues */
+html, body { overflow-x: hidden; }
+.app-wrapper { width: 100%; overflow-x: hidden; }
+
+/* Mobile: content must stay full width (no reserved sidebar space) */
+@media (max-width: 991.98px) {
+  .app-header,
+  .app-main,
+  .app-footer {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .app-header .navbar-brand { max-width: 140px !important; }
+  .app-header .navbar-nav.ms-auto { gap: .25rem !important; }
+  .app-header .btn.btn-sm { padding: .25rem .45rem; }
+
+  .app-sidebar { max-width: 85vw; }
+}
+
+/* =========================================================
+   FIX: Control Sidebar (Right) drawer behavior on mobile/rc6
+   - Force it to behave as a fixed right drawer
+   - Use body classes that AdminLTE toggles
+   ========================================================= */
+
+/* Base drawer */
+.control-sidebar {
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(360px, 88vw);
+  max-width: 88vw;
+  z-index: 1060; /* above sidebar/backdrop */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  transform: translateX(110%);
+  transition: transform .18s ease-in-out;
+}
+
+/* Dark variant should not appear white */
+.control-sidebar.control-sidebar-dark {
+  background: #343a40 !important;
+  color: #fff;
+}
+.control-sidebar.control-sidebar-dark .text-muted {
+  color: rgba(255,255,255,.65) !important;
+}
+
+/* When open (support both possible class names) */
+body.control-sidebar-slide-open .control-sidebar,
+body.control-sidebar-open .control-sidebar {
+  transform: translateX(0);
+}
+
+/* Backdrop when control sidebar is open */
+body.control-sidebar-slide-open::before,
+body.control-sidebar-open::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 1055; /* below drawer, above app */
+}
+
+/* Ensure app content doesn't shift when control sidebar opens */
+body.control-sidebar-slide-open .app-header,
+body.control-sidebar-slide-open .app-main,
+body.control-sidebar-slide-open .app-footer,
+body.control-sidebar-open .app-header,
+body.control-sidebar-open .app-main,
+body.control-sidebar-open .app-footer {
+  margin-right: 0 !important;
+}
+
+/* iOS/Small screens: slightly wider drawer */
+@media (max-width: 576px) {
+  .control-sidebar {
+    width: 92vw;
+  }
+}
